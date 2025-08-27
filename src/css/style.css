@@ -1,0 +1,466 @@
+M/* التنسيقات العامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a237e, #4fc3f7);
+    direction: rtl;
+    text-align: right;
+    background-attachment: fixed;
+    background-size: cover;
+    perspective: 1000px;
+}
+
+/* شعار التطبيق */
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* تنسيقات عامة للصفحات */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #e3f2fd;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* تنسيقات تسجيل الدخول */
+.auth-section, .login-section {
+    background: linear-gradient(135deg, #ffffff, #e3f2fd);
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #bbdefb;
+    transform: translateZ(0);
+    transition: transform 0.3s ease;
+}
+
+.auth-section h2, .login-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1565c0;
+    font-size: 1.8em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+input, select {
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #bbdefb;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2196f3;
+    box-shadow: 0 0 5px rgba(33, 150, 243, 0.3), inset 0 2px 4px rgba(0,0,0,0.1);
+    transform: scale(1.02);
+}
+
+button {
+    padding: 15px;
+    background: linear-gradient(135deg, #2196f3, #1565c0);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #1e88e5, #0d47a1);
+    transform: translateY(-2px) translateZ(10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0) translateZ(5px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* أيقونات البحث والدفع */
+.search-icon, .payment-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1565c0;
+    font-size: 1.2em;
+}
+
+.payment-icon {
+    right: 15px;
+}
+
+.links {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.links a {
+    color: #1565c0;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.links a:hover {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+/* تنسيقات لوحة التحكم */
+.dashboard {
+    display: none;
+    transform-style: preserve-3d;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #2196f3, #1565c0);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateZ(0);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-header:hover {
+    transform: translateZ(10px);
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    font-size: 1.8em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.dashboard-header p {
+    margin: 5px 0 0 0;
+    font-size: 1.1em;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transform: translateZ(0);
+    position: relative;
+    overflow: hidden;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    transform: translateY(-2px) translateZ(10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.logout-btn:active {
+    transform: translateY(0) translateZ(5px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.dashboard-content {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    transform-style: preserve-3d;
+}
+
+/* تنسيقات القائمة الجانبية */
+.nav-menu {
+    flex: 1;
+    min-width: 250px;
+    background: linear-gradient(135deg, #ffffff, #e3f2fd);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #bbdefb;
+    align-self: flex-start;
+    transform: translateZ(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-menu:hover {
+    transform: translateZ(10px);
+}
+
+.nav-menu h2 {
+    color: #1565c0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #bbdefb;
+    font-size: 1.5em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-menu li {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+    border: 1px solid #bbdefb;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transform: translateZ(0);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-menu li:hover {
+    background: linear-gradient(135deg, #bbdefb, #90caf9);
+    transform: translateX(5px) translateZ(10px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nav-menu li:active {
+    transform: translateX(2px) translateZ(5px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-menu li h3 {
+    color: #1565c0;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+/* تنسيقات المحتوى الرئيسي */
+.main-content {
+    flex: 3;
+    min-width: 300px;
+    transform-style: preserve-3d;
+}
+
+/* تنسيقات عامة للصفحات */
+.page {
+    display: none;
+    background: linear-gradient(135deg, #ffffff, #e3f2fd);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #bbdefb;
+    transform: translateZ(0);
+    transition: transform 0.3s ease;
+}
+
+.page:hover {
+    transform: translateZ(10px);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #bbdefb;
+    transform: translateZ(0);
+}
+
+.page-header h2 {
+    color: #1565c0;
+    margin: 0;
+    font-size: 1.8em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* تنسيقات الجداول */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    transform: translateZ(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 12px;
+    text-align: right;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #2196f3;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transform: translateZ(0);
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+    transform: translateZ(0);
+}
+
+/* تنسيقات النماذج */
+.form-group {
+    margin-bottom: 15px;
+    position: relative;
+    transform: translateZ(0);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    transform: translateZ(0);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transform: translateZ(0);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* تنسيقات الأزرار */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 5px;
+    transform: translateZ(0);
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-2px) translateZ(10px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(0) translateZ(5px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: #2196F3;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1976D2;
+}
+
+.btn-success {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #45a049;
+}
+
+.btn-danger {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #d32f2f;
+}
+
+/* تنسيقات البحث والفلاتر */
+.filters {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transform: translateZ(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.filters:hover {
+    transform: translateZ(5px);
+}
+
+.filters .form-group {
+    display: inline-block;
+    margin-left: 15px;
+    margin-bottom: 0;
+    position: relative;
+    transform: translateZ(0);
+}
+
+/* تنسيقات الرسوم البيانية */
+.chart-container {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateZ(0);
+    transition: transform 0.3s ease;
+}
+
+.chart-container:hover {
+    transform: translateZ(10px);
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "عرض العائلة",
+    "description": "خصم 20% على جميع خدمات الغسيل لشهر رمضان",
+    "discountPercentage": 20,
+    "startDate": "2025-08-01",
+    "endDate": "2025-08-31",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "name": "عرض العيد",
+    "description": "خصم 15% على خدمات الشمع والحماية",
+    "discountPercentage": 15,
+    "startDate": "2025-09-01",
+    "endDate": "2025-09-15",
+    "isActive": false
+  }
+]

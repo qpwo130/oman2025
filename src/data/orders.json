@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "customerId": 1,
+    "carType": "سيدان",
+    "carNumber": "ABC123",
+    "serviceId": 1,
+    "paymentMethod": "تحويل",
+    "delivery": true,
+    "ac": false,
+    "status": "جاهز",
+    "date": "2025-08-25"
+  },
+  {
+    "id": 2,
+    "customerId": 2,
+    "carType": "SUV",
+    "carNumber": "XYZ789",
+    "serviceId": 2,
+    "paymentMethod": "كاش",
+    "delivery": false,
+    "ac": true,
+    "status": "قيد الغسيل",
+    "date": "2025-08-26"
+  },
+  {
+    "id": 3,
+    "customerId": 3,
+    "carType": "هاتشباك",
+    "carNumber": "DEF456",
+    "serviceId": 3,
+    "paymentMethod": "مكينة",
+    "delivery": true,
+    "ac": true,
+    "status": "تم التسليم",
+    "date": "2025-08-24"
+  }
+]

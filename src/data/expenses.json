@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "إيجار المغسلة",
+    "amount": 5000,
+    "date": "2025-08-01",
+    "paymentMethod": "تحويل",
+    "supplier": "مالك العقار",
+    "description": "إيجار شهر أغسطس"
+  },
+  {
+    "id": 2,
+    "title": "رواتب الموظفين",
+    "amount": 8000,
+    "date": "2025-08-05",
+    "paymentMethod": "كاش",
+    "supplier": "الموظفون",
+    "description": "رواتب شهر أغسطس"
+  },
+  {
+    "id": 3,
+    "title": "شراء مواد تنظيف",
+    "amount": 1500,
+    "date": "2025-08-10",
+    "paymentMethod": "كاش",
+    "supplier": "شركة التنظيف",
+    "description": "مواد تنظيف شهرية"
+  }
+]

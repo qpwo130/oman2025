@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "customerId": 1,
+    "date": "2025-08-25",
+    "items": [
+      {
+        "serviceId": 1,
+        "quantity": 1,
+        "price": 20
+      },
+      {
+        "serviceId": 3,
+        "quantity": 1,
+        "price": 35
+      }
+    ],
+    "totalAmount": 55,
+    "status": "مدفوع",
+    "paymentMethod": "تحويل"
+  },
+  {
+    "id": 2,
+    "customerId": 2,
+    "date": "2025-08-26",
+    "items": [
+      {
+        "serviceId": 2,
+        "quantity": 1,
+        "price": 15
+      }
+    ],
+    "totalAmount": 15,
+    "status": "آجل",
+    "paymentMethod": "آجل"
+  }
+]

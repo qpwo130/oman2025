@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام محاسبة مغسلة السيارات</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- صفحة تسجيل الدخول -->
+        <div class="logo">
+            <img src="images/GGGGGGG.png" alt="شعار التطبيق">
+        </div>
+        <h1>نظام محاسبة مغسلة السيارات</h1>
+        <div class="login-section">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="اسم المستخدم" required>
+                <input type="password" id="password" placeholder="كلمة المرور" required>
+                <button type="submit">دخول</button>
+            </form>
+            <div class="links">
+                <a href="create-account.html">إنشاء حساب جديد</a> |
+                <a href="forgot-password.html">نسيت كلمة المرور</a>
+            </div>
+        </div>
+        
+        <!-- لوحة التحكم -->
+        <div class="dashboard">
+            <!-- رأس لوحة التحكم -->
+            <div class="dashboard-header">
+                <div>
+                    <h2>لوحة التحكم</h2>
+                    <p>مرحباً <span id="userName"></span> (<span id="userRole"></span>)</p>
+                </div>
+                <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+            
+            <!-- محتوى لوحة التحكم -->
+            <div class="dashboard-content">
+                <!-- قائمة التنقل (على اليمين) -->
+                <div class="nav-menu">
+                    <h2>المهام</h2>
+                    <ul>
+                        <li id="orders-menu" data-page="orders-page">
+                            <h3>طلبات العملاء</h3>
+                            <p>إدارة طلبات الغسيل والسيارات</p>
+                        </li>
+                        <li id="pos-menu" data-page="pos-page">
+                            <h3>نقطة البيع</h3>
+                            <p>تسجيل الطلبات الجديدة</p>
+                        </li>
+                        <li id="reports-menu" data-page="reports-page">
+                            <h3>التقارير</h3>
+                            <p>تقارير المبيعات والإحصائيات</p>
+                        </li>
+                        <li id="customers-menu" data-page="customers-page">
+                            <h3>إدارة العملاء</h3>
+                            <p>بيانات العملاء والخدمات</p>
+                        </li>
+                        <li id="services-menu" data-page="services-page">
+                            <h3>إدارة الخدمات</h3>
+                            <p>أنواع الخدمات والأسعار</p>
+                        </li>
+                        <li id="invoices-menu" data-page="invoices-page">
+                            <h3>الفواتير</h3>
+                            <p>إدارة الفواتير والطباعة</p>
+                        </li>
+                        <li id="messages-menu" data-page="messages-page">
+                            <h3>إدارة الرسائل</h3>
+                            <p>الرسائل التلقائية والإشعارات</p>
+                        </li>
+                        <li id="expenses-menu" data-page="expenses-page">
+                            <h3>إدارة المصروفات</h3>
+                            <p>تسجيل المصاريف والإحصائيات</p>
+                        </li>
+                        <li id="equipment-menu" data-page="equipment-page">
+                            <h3>إدارة المعدات</h3>
+                            <p>حالة المعدات والمتابعة</p>
+                        </li>
+                        <li id="employees-menu" data-page="employees-page">
+                            <h3>إدارة الموظفين</h3>
+                            <p>رواتب الموظفين والأداء</p>
+                        </li>
+                        <li id="users-menu" data-page="users-page">
+                            <h3>إدارة المستخدمين</h3>
+                            <p>حسابات المستخدمين والصلاحيات</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- المحتوى الرئيسي (في الوسط) -->
+                <div class="main-content">
+                    <!-- صفحة إدارة العروض (في الوسط) -->
+                    <div class="page" id="offers-page">
+                        <div class="page-header">
+                            <h2>إدارة العروض</h2>
+                            <button class="btn btn-success" onclick="addOffer()">إضافة عرض جديد</button>
+                        </div>
+                        
+                        <!-- فلاتر البحث -->
+                        <div class="filters">
+                            <div class="form-group">
+                                <label>بحث بالاسم:</label>
+                                <input type="text" id="offers-search" placeholder="اسم العرض">
+                                <span class="search-icon">🔍</span>
+                            </div>
+                            <button class="btn btn-primary">بحث</button>
+                        </div>
+                        
+                        <!-- جدول العروض -->
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم العرض</th>
+                                    <th>اسم العرض</th>
+                                    <th>الوصف</th>
+                                    <th>نسبة الخصم</th>
+                                    <th>تاريخ البدء</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- نموذج إضافة عرض جديد -->
+                        <div class="form-section" id="offer-form-section" style="display: none;">
+                            <h3>إضافة عرض جديد</h3>
+                            <form id="offer-form">
+                                <div class="form-group">
+                                    <label>اسم العرض:</label>
+                                    <input type="text" id="offer-name" placeholder="اسم العرض">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>الوصف:</label>
+                                    <textarea id="offer-description" placeholder="وصف العرض"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>نسبة الخصم (%):</label>
+                                    <input type="number" id="offer-discount" placeholder="نسبة الخصم">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>تاريخ البدء:</label>
+                                    <input type="date" id="offer-start-date">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>تاريخ الانتهاء:</label>
+                                    <input type="date" id="offer-end-date">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="offer-active"> مفعل
+                                    </label>
+                                </div>
+                                
+                                <button class="btn btn-success" type="button" onclick="saveOffer()">حفظ العرض</button>
+                                <button class="btn btn-secondary" type="button" onclick="cancelOffer()">إلغاء</button>
+                            </form>
+                        </div>
+                    </div>
+            
+            <!-- صفحة طلبات العملاء -->
+            <div class="page" id="orders-page">
+                <div class="page-header">
+                    <h2>طلبات العملاء</h2>
+                    <button class="btn btn-success" onclick="addOrder()">إضافة طلب جديد</button>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالتواريخ:</label>
+                        <input type="date" id="orders-date-from">
+                        <input type="date" id="orders-date-to">
+                    </div>
+                    <div class="form-group">
+                        <label>بحث بالاسم أو رقم الهاتف:</label>
+                        <input type="text" id="orders-search" placeholder="اسم العميل أو رقم الهاتف">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- جدول الطلبات -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>اسم العميل</th>
+                            <th>نوع السيارة</th>
+                            <th>رقم السيارة</th>
+                            <th>الخدمة</th>
+                            <th>طريقة الدفع</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- صفحة نقطة البيع -->
+            <div class="page" id="pos-page">
+                <div class="page-header">
+                    <h2>نقطة البيع</h2>
+                </div>
+                
+                <form id="pos-form">
+                    <div class="form-group">
+                        <label>اسم العميل:</label>
+                        <select id="pos-customer">
+                            <option value="">اختر عميل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم الهاتف:</label>
+                        <input type="text" id="pos-phone" placeholder="رقم الهاتف">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>نوع السيارة:</label>
+                        <input type="text" id="pos-car-type" placeholder="نوع السيارة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رقم السيارة:</label>
+                        <input type="text" id="pos-car-number" placeholder="رقم السيارة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الخدمة:</label>
+                        <select id="pos-service">
+                            <option value="">اختر خدمة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>العرض:</label>
+                        <select id="pos-offer">
+                            <option value="">بدون عرض</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>طريقة الدفع:</label>
+                        <select id="pos-payment">
+                            <option value="كاش">كاش</option>
+                            <option value="تحويل">تحويل</option>
+                            <option value="مكينة">مكينة</option>
+                            <option value="آجل">آجل</option>
+                        </select>
+                        <span class="payment-icon">💳</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="pos-delivery"> توصيل (+0.5 ريال)
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="pos-ac"> تكييس (+0.5 ريال)
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>صورة السيارة:</label>
+                        <input type="file" id="pos-image">
+                    </div>
+                    
+                    <button class="btn btn-success" type="button" id="savePosOrder">حفظ الطلب</button>
+                </form>
+            </div>
+            
+            <!-- صفحة التقارير -->
+            <div class="page" id="reports-page">
+                <div class="page-header">
+                    <h2>التقارير</h2>
+                </div>
+                
+                <!-- الإحصائيات السريعة -->
+                <div class="stats">
+                    <h3>نظرة عامة</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>إجمالي الطلبات</h4>
+                            <p id="total-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>السيارات الجاهزة</h4>
+                            <p id="ready-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>السيارات المستلمة</h4>
+                            <p id="delivered-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>قيد الغسيل</h4>
+                            <p id="inprogress-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>إجمالي المبيعات</h4>
+                            <p id="total-sales">0.00 ريال</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالتواريخ:</label>
+                        <input type="date" id="reports-date-from">
+                        <input type="date" id="reports-date-to">
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- الرسوم البيانية -->
+                <div class="chart-container">
+                    <h3>الرسم البياني للمبيعات</h3>
+                    <canvas id="sales-chart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>توزيع المبيعات حسب طريقة الدفع</h3>
+                    <canvas id="payment-chart"></canvas>
+                </div>
+            </div>
+            
+            <!-- صفحة إدارة العملاء -->
+            <div class="page" id="customers-page">
+                <div class="page-header">
+                    <h2>إدارة العملاء</h2>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالاسم أو رقم الهاتف:</label>
+                        <input type="text" id="customers-search" placeholder="اسم العميل أو رقم الهاتف">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- جدول العملاء -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم العميل</th>
+                            <th>اسم العميل</th>
+                            <th>رقم الهاتف</th>
+                            <th>النوع</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- صفحة إدارة الخدمات -->
+            <div class="page" id="services-page">
+                <div class="page-header">
+                    <h2>إدارة الخدمات</h2>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالاسم:</label>
+                        <input type="text" id="services-search" placeholder="اسم الخدمة">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- جدول الخدمات -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الخدمة</th>
+                            <th>اسم الخدمة</th>
+                            <th>تكلفة الخدمة</th>
+                            <th>سعر البيع</th>
+                            <th>الربح</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            
+            <!-- صفحة الفواتير -->
+            <div class="page" id="invoices-page">
+                <div class="page-header">
+                    <h2>الفواتير</h2>
+                    <button class="btn btn-success" onclick="addInvoice()">إضافة فاتورة جديدة</button>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالتواريخ:</label>
+                        <input type="date" id="invoices-date-from">
+                        <input type="date" id="invoices-date-to">
+                    </div>
+                    <div class="form-group">
+                        <label>بحث بالاسم أو رقم الهاتف:</label>
+                        <input type="text" id="invoices-search" placeholder="اسم العميل أو رقم الهاتف">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- جدول الفواتير -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الفاتورة</th>
+                            <th>اسم العميل</th>
+                            <th>التاريخ</th>
+                            <th>المبلغ الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- صفحة إدارة الرسائل -->
+            <div class="page" id="messages-page">
+                <div class="page-header">
+                    <h2>إدارة الرسائل</h2>
+                    <button class="btn btn-success" onclick="addMessage()">إضافة قالب رسالة جديد</button>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالاسم:</label>
+                        <input type="text" id="messages-search" placeholder="اسم القالب">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- جدول الرسائل -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم القالب</th>
+                            <th>اسم القالب</th>
+                            <th>المحتوى</th>
+                            <th>النوع</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم تحميل البيانات بواسطة JavaScript -->
+                    </tbody>
+                </table>
+                
+                <!-- نموذج إضافة قالب رسالة جديد -->
+                <div class="form-section" id="message-form-section" style="display: none;">
+                    <h3>إضافة قالب رسالة جديد</h3>
+                    <form id="message-form">
+                        <div class="form-group">
+                            <label>اسم القالب:</label>
+                            <input type="text" id="message-name" placeholder="اسم القالب">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>المحتوى:</label>
+                            <textarea id="message-content" placeholder="محتوى الرسالة"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>النوع:</label>
+                            <select id="message-type">
+                                <option value="واتساب">واتساب</option>
+                                <option value="رسالة نصية">رسالة نصية</option>
+                                <option value="بريد إلكتروني">بريد إلكتروني</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-success" type="button" onclick="saveMessage()">حفظ القالب</button>
+                        <button class="btn btn-secondary" type="button" onclick="cancelMessage()">إلغاء</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- صفحة إدارة المصروفات -->
+            <div class="page" id="expenses-page">
+                <div class="page-header">
+                    <h2>إدارة المصروفات</h2>
+                </div>
+                
+                <!-- فلاتر البحث -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label>بحث بالتواريخ:</label>
+                        <input type="date" id="expenses-date-from">
+                        <input type="date" id="expenses-date-to">
+                    </div>
+                    <div class="form-group">
+                        <label>بحث بالاسم:</label>
+                        <input type="text" id="expenses-search" placeholder="اسم المصروف">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+                
+                <!-- الإحصائيات -->
+                <div class="stats">
+                    <h3>إحصائيات المصروفات</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>إجمالي المصروفات اليومية</h4>
+                            <p>0.00 ريال</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>إجمالي المصروفات الأسبوعية</h4>
+                            <p>0.00 ريال</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>إجمالي المصروفات الشهرية</h4>
+                            <p>0.00 ريال</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الرسوم البيانية -->
+                <div class="chart-container">
+                    <h3>الرسم البياني للمصروفات</h3>
+                    <canvas id="expenses-chart"></canvas>
+                </div>
+                
+                <!-- نموذج إضافة مصروف جديد -->
+                <div class="form-section">
+                    <h3>إضافة مصروف جديد</h3>
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label>عنوان المصروف:</label>
+                            <input type="text" placeholder="عنوان المصروف">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>المبلغ:</label>
+                            <input type="number" placeholder="المبلغ">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>التاريخ:</label>
+                            <input type="date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>طريقة الدفع:</label>
+                            <select>
+                                <option value="كاش">كاش</option>
+                                <option value="تحويل">تحويل</option>
+                                <option value="مكينة">مكينة</option>
+                            </select>
+                            <span class="payment-icon">💳</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>اسم المورد:</label>
+                            <input type="text" placeholder="اسم المورد">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>وصف تفصيلي:</label>
+                            <textarea placeholder="وصف تفصيلي عن المصروف"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-success" type="button">حفظ المصروف</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- صفحة إدارة المعدات -->
+            <div class="page" id="equipment-page">
+                <div class="page-header">
+                    <h2>إدارة المعدات</h2>
+                </div>
+                
+                <!-- الإحصائيات -->
+                <div class="stats">
+                    <h3>حالة المعدات</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>إجمالي المعدات</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>المعدات المتاحة</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>قيد الاستخدام</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>في الصيانة</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>معطلة</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>تحتاج صيانة</h4>
+                            <p>0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- جدول المعدات -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم المعدة</th>
+                            <th>اسم المعدة</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">لا توجد معدات مسجلة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- صفحة إدارة الموظفين -->
+            <div class="page" id="employees-page">
+                <div class="page-header">
+                    <h2>إدارة الموظفين</h2>
+                </div>
+                
+                <!-- الإحصائيات -->
+                <div class="stats">
+                    <h3>تحليل الأداء</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>عدد الموظفين</h4>
+                            <p>0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>إجمالي الرواتب</h4>
+                            <p>0.00 ريال</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>الموظف المثالي</h4>
+                            <p>غير محدد</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- جدول الموظفين -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الموظف</th>
+                            <th>اسم الموظف</th>
+                            <th>الراتب</th>
+                            <th>نقاط الأداء</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">لا توجد موظفين مسجلة</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- نموذج إضافة نقاط يدوية -->
+                <div class="form-section">
+                    <h3>إضافة نقاط يدوية</h3>
+                    <form id="points-form">
+                        <div class="form-group">
+                            <label>اختر الموظف:</label>
+                            <select>
+                                <option value="">اختر موظف</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>عدد النقاط:</label>
+                            <input type="number" placeholder="عدد النقاط">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>السبب:</label>
+                            <textarea placeholder="سبب إضافة النقاط"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-success" type="button">إضافة النقاط</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- صفحة إدارة المستخدمين -->
+            <div class="page" id="users-page">
+                <div class="page-header">
+                    <h2>إدارة المستخدمين</h2>
+                </div>
+                
+                <!-- نموذج إضافة مستخدم جديد -->
+                <div class="form-section">
+                    <h3>إضافة مستخدم جديد</h3>
+                    <form id="user-form">
+                        <div class="form-group">
+                            <label>اسم المستخدم:</label>
+                            <input type="text" placeholder="اسم المستخدم">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>كلمة المرور:</label>
+                            <input type="password" placeholder="كلمة المرور">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>تأكيد كلمة المرور:</label>
+                            <input type="password" placeholder="تأكيد كلمة المرور">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>الصلاحية:</label>
+                            <select>
+                                <option value="مدير">مدير</option>
+                                <option value="عامل">عامل</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-success" type="button">حفظ المستخدم</button>
+                    </form>
+                </div>
+                
+                <!-- جدول المستخدمين -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم المستخدم</th>
+                            <th>اسم المستخدم</th>
+                            <th>الصلاحية</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4">لا توجد مستخدمين مسجلة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
